@@ -8,6 +8,11 @@ Computer Vision term project, Seoul National University of Science and Technolog
 
 Team 수제 (手製): 박민수, 정수환, 정제유.
 
+## Demonstrations
+
+- [Physical PiPER arms — bimanual pick-and-place (top view)](demos/bimanual-piper.mp4)
+- [Offline action reconstruction — cube stacking in MuJoCo](demos/offline-replay.mp4)
+
 ## Method
 
 ```text
@@ -81,7 +86,7 @@ Use `python` instead of `mjpython` on Linux. RealSense support is optional for w
 - `configs/` — camera, single-arm and bimanual configurations
 - `tests/` — synthetic and simulated tests
 
-Run tests with `python -m pytest tests -q`. The original project's December 9, 2026 Linux test report records 128 passed, 3 skipped and 1 timing-dependent failure.
+Run tests with `python -m pytest tests -q`. The original project's December 9, 2026 Linux test report records 128 passed, 3 skipped and 1 failure (reported as timing-dependent).
 
 ## Limitations
 
