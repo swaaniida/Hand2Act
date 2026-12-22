@@ -18,23 +18,28 @@ Hand2Act는 별도의 착용형 장비 없이 사람의 손을 촬영한 RGB 영
 
 ## 데모
 
-### 1. 사람의 시연 영상 → 로봇 행동 재생
+### 1. 사람의 시연 영상 → Trajectory 추출 → 비동기 로봇 행동 재생
 
-[![맨손 큐브 쌓기 시연과 MuJoCo 양팔 재생](demos/offline-replay.gif)](demos/offline-replay.mp4)
+[![비전 기반 궤적 추출 및 MuJoCo 양팔 행동 재생](demos/offline-replay.gif)](demos/offline-replay.mp4)
 
-사람이 맨손으로 큐브를 쌓는 모습을 기록하고, 추정된 손 궤적과 그리퍼 상태를 이용해 MuJoCo 양팔 로봇에서 동작을 재생한다. 이 오프라인 데모는 작업 공간의 절대 위치 정합에 depth 정보를 별도로 사용했다.
+왼쪽은 사람이 맨손으로 큐브를 쌓는 시연 영상이고, 오른쪽은 해당 영상에서 비전 기반으로 추출한 End-effector trajectory(6-DoF)와 그리퍼 동작을 따라가는 MuJoCo 양팔 로봇이다.
+
+두 화면은 비교를 위해 함께 재생했지만, **실시간 Teleoperation이 아니다.** 사람의 시연을 먼저 촬영한 뒤 trajectory를 추출·저장하고, 이후 로봇이 저장된 궤적을 비동기적으로 재생하는 방식이다. 이 실험에서는 작업 공간과 물체의 절대 위치 정합에 depth 정보를 별도로 사용했다.
+
+이를 통해 공장과 같이 작업 환경과 물체의 배치가 일정한 반복 작업에서는, **실제 로봇을 사용하지 않고 사람의 시연만으로 로봇 행동 데이터를 수집할 수 있다는 가능성**을 확인했다.
 
 [원본 영상 보기](demos/offline-replay.mp4)
 
-### 2. 실제 로봇 양팔 실시간 텔레오퍼레이션
+### 2. 실제 로봇 양팔 실시간 Teleoperation
 
-[![PiPER 양팔 로봇 Pick-and-Place](demos/bimanual-piper.gif)](demos/bimanual-piper.mp4)
+| 양팔 Pick-and-Place (상단 시점) | 양팔 반복 Pick-and-Place |
+| --- | --- |
+| [![PiPER 양팔 로봇 Pick-and-Place](demos/bimanual-piper.gif)](demos/bimanual-piper.mp4) | [![PiPER 양팔 반복 작업](demos/bimanual-piper-repeat.gif)](demos/bimanual-piper-repeat.mp4) |
+| [원본 영상 보기](demos/bimanual-piper.mp4) | [원본 영상 보기](demos/bimanual-piper-repeat.mp4) |
 
-RGB 카메라로 양손을 동시에 추적하고, 각 손의 움직임을 대응하는 PiPER 로봇팔에 전달한다. 손을 쥐면 그리퍼가 닫히고 펴면 열린다. 실제 로봇 제어에는 RGB 영상만 사용한다.
+1번 데모와 달리, 고정된 RGB 카메라로 양손의 움직임을 실시간 추정하고 각 손의 움직임을 대응하는 PiPER 로봇팔에 전달한다. 손을 쥐면 그리퍼가 닫히고 펴면 열린다. 실제 로봇의 반복적인 Pick-and-Place 작업에 적용하여 실시간 제어 가능성을 확인했다.
 
-[원본 영상 보기](demos/bimanual-piper.mp4)
-
-*GIF는 동작 확인을 위해 배속 처리한 미리보기다. 실제 재생 시간은 원본 MP4에서 확인할 수 있다.*
+*일부 데모는 동작 확인을 위해 배속 편집된 영상 또는 GIF 미리보기다.*
 
 ## 구현 방법
 
